@@ -1,0 +1,10 @@
+{
+  "relay1": {
+    "secret": "d2831ec80d8a6077f597808009669f1ea95dec6c88755bfb231241e8825d4276",
+    "public": "e8822f4f713a6a049481889392781c70dec54848ba72e9a812ffcd11c1ba8e70"
+  },
+  "relay2": {
+    "secret": "50f0dbbb6f4ef3d940805902569a000b2c5506db84e1aede8724fcaf3d51d29a",
+    "public": "464d65ad884001eb0b5d66fd6e2acf56f77fa13b52007d3a2dc410e7b874c71c"
+  }
+}
