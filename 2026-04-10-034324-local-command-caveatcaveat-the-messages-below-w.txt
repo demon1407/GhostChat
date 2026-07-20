@@ -1,0 +1,1280 @@
+╭─── Claude Code v2.1.87 ──────────────────────────────────────────────────────╮
+│                                                    │ Tips for getting        │
+│          Welcome back Neela dhruva kumar!          │ started                 │
+│                                                    │ Run /init to create a … │
+│                       ▐▛███▜▌                      │ ─────────────────────── │
+│                      ▝▜█████▛▘                     │ Recent activity         │
+│                        ▘▘ ▝▝                       │ No recent activity      │
+│       Sonnet 4.6 · Claude Pro ·                    │                         │
+│       dhruv.14072005@gmail.com's Organization      │                         │
+│            ~\Documents\Mycode\sdp\latest           │                         │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+❯ /plugin                                                                       
+  ⎿  ✓ Installed superpowers. Run /reload-plugins to apply.
+
+❯ /reload-plugins                                                               
+  ⎿  Reloaded: 1 plugin · 3 skills · 6 agents · 1 hook · 0 plugin MCP servers ·
+     0 plugin LSP servers
+
+❯ /plugin                                                                       
+  ⎿  ✓ Installed frontend-design. Run /reload-plugins to apply.
+
+❯ /reload-plugins                                                               
+  ⎿  Reloaded: 2 plugins · 3 skills · 6 agents · 1 hook · 0 plugin MCP servers ·
+      0 plugin LSP servers
+
+❯ /plugin                                                                       
+  ⎿  ✓ Installed code-review. Run /reload-plugins to apply.
+
+❯ /plugin                                                                       
+  ⎿  ✓ Installed figma. Run /reload-plugins to apply.
+
+❯ /plugin                                                                       
+  ⎿  (no content)
+
+❯ /plugin marketplace add thedotmack/claude-mem                                 
+  ⎿  Successfully added marketplace: thedotmack
+
+❯ /plugin                                                                       
+  ⎿  ✓ Installed claude-mem. Run /reload-plugins to apply.
+
+❯ /reload-plugins                                                               
+  ⎿  Reloaded: 5 plugins · 4 skills · 6 agents · 10 hooks · 2 plugin MCP servers
+      · 0 plugin LSP servers
+
+❯ /model                                                                        
+  ⎿  Set model to Haiku 4.5
+
+❯ after installing and enabling plugins in claude code do i have to set up      
+anything or these pugins start working directly                                 
+  ⎿  UserPromptSubmit hook error
+
+● Most plugins start working directly after installation and reload. Here's what
+   you have:
+
+  Plugins that work immediately:
+  - superpowers — All skills (planning, execution, brainstorming, etc.) are
+  ready to use
+  - frontend-design — Available for UI design tasks
+  - code-review — Ready for code reviews
+  - claude-mem — Memory, search, and planning skills work out of the box
+
+  Figma plugin:
+  - Skills are available immediately, but if you want to actually connect to
+  Figma and use its design features, you'll need to set up your Figma API token.
+   You can do this via the Figma skill setup or through Claude Code settings.
+
+  Optional configuration:
+  Some plugins have optional settings in settings.json if you want to customize
+  behavior (e.g., hooks for automated behaviors). But the core functionality
+  works without any setup.
+
+  You're good to go — just start using the skills as needed. If you hit a
+  Figma-specific feature that needs auth, you'll get a prompt to set it up at
+  that point.
+
+● Ran 1 stop hook (ctrl+o to expand)
+  ⎿  Stop hook error: Failed with non-blocking status code: Error: Bun
+  not found. Please install Bun: https://bun.sh
+  After installation, restart your terminal.
+
+❯ do you show what plugins or skills are in work while generating your prompt   
+  ⎿  UserPromptSubmit hook error
+
+● Yes, when I use a skill or invoke a plugin feature, the tool calls are visible
+   to you. You'll see:
+
+  - Skill invocations (e.g., Skill: superpowers:writing-plans) appear as tool
+  calls in my response
+  - Agent calls (e.g., using the Explore agent) show up as tool calls
+  - Other tool usage (Bash, Read, Write, etc.) are all displayed
+
+  So you can always see what I'm doing and which tools/skills I'm invoking.
+
+  However, I don't proactively announce "I'm using plugin X" at the start of a
+  response unless it's relevant to explain my approach. I just invoke the tools
+  when they're needed for your task.
+
+  If you want me to be more explicit about which skills are available for a task
+   (like saying "I could use the writing-plans skill here"), I can do that —
+  just let me know!
+
+● Ran 1 stop hook (ctrl+o to expand)
+  ⎿  Stop hook error: Failed with non-blocking status code: Error: Bun
+  not found. Please install Bun: https://bun.sh
+  After installation, restart your terminal.
+
+❯ Ran 1 stop hook (ctrl+o to expand)                                            
+  ⎿  Stop hook error: Failed with non-blocking status code: Error: Bun not      
+found. Please install Bun:                                                      
+   https://bun.sh                                                               
+  After installation, restart your terminal.                                    
+is it imp                                                                       
+  ⎿  UserPromptSubmit hook error
+
+● Not necessarily — it depends on what that stop hook does.
+
+  The error means there's a hook configured in your settings.json that tries to
+  run something with Bun (a JavaScript runtime), but Bun isn't installed.
+
+  You only need to install Bun if:
+  - That hook is important for your workflow (e.g., it runs cleanup, saves
+  state, or validates code)
+  - You want to use Bun as your runtime instead of Node
+
+  You can safely ignore it if:
+  - You don't need that hook's functionality
+  - You don't plan to use Bun
+
+  To check what the hook does:
+  Look in your settings.json for the stop hook configuration. If it's not
+  critical for your work, you can either:
+  1. Remove the hook from settings.json
+  2. Install Bun if you want it: curl -fsSL https://bun.sh/install | bash
+
+  Do you want me to help you check what that hook is, or should we just disable
+  it if it's not needed?
+● Ran 1 stop hook (ctrl+o to expand)
+  ⎿  Stop hook error: Failed with non-blocking status code: Error: Bun
+  not found. Please install Bun: https://bun.sh
+  After installation, restart your terminal.
+
+❯ how to open settings.json                                                     
+  ⎿  UserPromptSubmit hook error
+
+● In Claude Code, the easiest ways are:
+
+  1. Direct command:
+  Type /settings in the prompt (if available as a command)
+
+  2. Open with your text editor:
+  On Windows, the file is at:
+  C:\Users\dhruva\.claude\settings.json
+
+  You can open it directly in VS Code, Notepad, or your preferred editor.
+
+  3. Via terminal:
+  code C:\Users\dhruva\.claude\settings.json
+  (replaces code with your editor if not using VS Code)
+
+  Once you open it, look for the hooks section to see what that stop hook is
+  doing. Post back the relevant part if you need help understanding it!
+
+● Ran 1 stop hook (ctrl+o to expand)
+  ⎿  Stop hook error: Failed with non-blocking status code: Error: Bun
+  not found. Please install Bun: https://bun.sh
+  After installation, restart your terminal.
+
+❯ /config 
+  ⎿  Status dialog dismissed
+
+❯ /mcp                                                                          
+  ⎿  Authentication successful. Connected to plugin:figma:figma.
+
+❯ i have started building a project call ghost chat                             
+go through the project-prompt.md to understand the general outline of the       
+project                                                                         
+i have built a crude frontend i aill give a figma link too                      
+think about the feasibility and suggest changes in the plan if you want         
+                                                                                
+Figma link:                                                                     
+https://www.figma.com/design/IHEDiE5ebbEGV2jxr2kK9n/Untitled?node-id=0-1&t=sZRe 
+3X3PHJeaTlRK-1                                                                  
+  ⎿  UserPromptSubmit hook error
+
+● Let me start by reading the project prompt and exploring the Figma design in
+  parallel.
+
+  Read 1 file (ctrl+o to expand)
+  ⎿  PreToolUse:Read hook error
+  ⎿  PostToolUse:Read hook error
+
+● Explore(Explore existing frontend codebase)
+  ⎿  Done (22 tool uses · 49.7k tokens · 1m 22s)
+  (ctrl+o to expand)
+  ⎿  PostToolUse:Agent hook error
+
+● Now let me look at the Figma design to understand the current UI.
+
+● Skill(figma:figma-use)
+  ⎿  Successfully loaded skill
+  ⎿  PostToolUse:Skill hook error
+  ⎿  PostToolUse:ToolSearch hook error
+
+● plugin:figma:figma - get_design_context (MCP)(nodeId: "0:1", fileKey:
+                                               "IHEDiE5ebbEGV2jxr2kK9n",
+                                               clientFrameworks: "react",
+                                               clientLanguages: "javascript")
+  ⎿  Error: You currently have nothing selected. You need to select a layer 
+     first before using this tool.
+
+● plugin:figma:figma - get_metadata (MCP)(nodeId: "0:1", fileKey:
+                                         "IHEDiE5ebbEGV2jxr2kK9n",
+                                         clientFrameworks: "react",
+                                         clientLanguages: "javascript")
+  ⎿  Interrupted · What should Claude do instead?
+
+❯ check out the frontend later prceed with the plan                             
+  ⎿  UserPromptSubmit hook error
+
+● Got it. I have enough from the codebase exploration to write a solid plan.
+
+● Plan(Design implementation plan)  ⎿  Done (17 tool uses · 42.8k tokens · 2m 41s)
+  (ctrl+o to expand)
+  ⎿  PostToolUse:Agent hook error
+
+● The Plan agent found several critical bugs in the existing code. Let me now
+  write the final plan file.
+
+● Updated plan
+  ⎿  /plan to preview
+  ⎿  PostToolUse:Write hook error
+  ⎿  PostToolUse:ToolSearch hook error
+  ⎿  User rejected Claude's plan:
+     ╭──────────────────────────────────────────────────────────────────────────
+     │ GhostChat — Implementation Plan
+     │
+     │ Context
+     │
+     │ GhostChat is a privacy-focused, anonymous 2-hop onion-routed messaging
+     │ app. The project is ~20% complete: Phase 1 (UI) and Phase 2 (Crypto) are
+     │ written but not integrated. Phases 3-7 (WebSocket networking, relay
+     │ servers, storage, testing, Live OS) are unstarted. The goal of this plan
+     │ is to go from "written but broken" to a working end-to-end demo, then
+     │ production.
+     │
+     │ ---
+     │ Phase 0 — Critical Blockers (Nothing Works Without These)
+     │
+     │ 0.1 Install libsodium-wrappers
+     │
+     │ npm install libsodium-wrappers
+     │ The code imports "libsodium.js" everywhere — this package does not exist
+     │ in node_modules. The correct npm package is libsodium-wrappers.
+     │
+     │ 0.2 Create src/Crypto/sodium.js — Shared Singleton
+     │
+     │ All 5 Crypto modules must share one initialized sodium instance:
+     │ import _sodium from 'libsodium-wrappers';
+     │ let sodium;
+     │ export const getSodium = async () => {
+     │   if (!sodium) { await _sodium.ready; sodium = _sodium; }
+     │   return sodium;
+     │ };
+     │ Each Crypto function calls const sodium = await getSodium(); at the top.
+     │
+     │ 0.3 Fix reject Bug in All 5 Crypto Files
+     │
+     │ All Promise constructors are new Promise((resolve) => {...}) — calling
+     │ reject() inside them throws ReferenceError. Must be new Promise((resolve,
+     │  reject) => {...}).
+     │ - Affected files: keyGeneration.js, encryption.js, signing.js,
+     │ onionRouting.js, usbPersistence.js
+     │
+     │ 0.4 Fix Buffer in onionRouting.js
+     │
+     │ Buffer is Node.js only — not available in browsers. Replace:
+     │ // BAD
+     │ JSON.parse(Buffer.from(decryptedPayload).toString())
+     │ // GOOD
+     │ JSON.parse(new TextDecoder().decode(decryptedPayload))
+     │
+     │ 0.5 Fix extractMessageFromOnion API Mismatch
+     │
+     │ Currently passes null as senderPublicKey to crypto_box_open, which always
+     │  fails. Fix: switch the recipient layer in createOnionPacket to use
+     │ crypto_box_seal(sessionKey, recipientPublicKey) and in
+     │ extractMessageFromOnion use crypto_box_seal_open(encryptedKey, 
+     │ recipientPublicKey, recipientSecretKey). This removes the need for the
+     │ sender's public key at decryption time.
+     │
+     │ Verification: Write src/Crypto/tests/testPersonaPersistence.js that does
+     │ a full create → encrypt → decrypt round-trip. Nothing downstream is
+     │ testable until this passes.
+     │
+     │ ---
+     │ Phase 1 — Routing and UI Wiring
+     │
+     │ 1.1 State-Based Router in App.jsx
+     │
+     │ No react-router-dom needed — simple state machine:
+     │ const [page, setPage] = useState(() =>
+     │   localStorage.getItem('ghostchat-persona') ? 'unlock' : 'login'
+     │ );
+     │ const [persona, setPersona] = useState(null);
+     │
+     │ if (page === 'login')  return <Login onSuccess={(p) => { setPersona(p);
+     │ setPage('chat'); }} />;
+     │ if (page === 'unlock') return <PasswordVerification onSuccess={(p) => {
+     │ setPersona(p); setPage('chat'); }} />;
+     │ return <ChatUI persona={persona} />;
+     │
+     │ 1.2 Wire Login.jsx (Persona Creation)
+     │
+     │ handleLogin must:
+     │ 1. Call generatePersonaKeys() — Curve25519 + Ed25519 keypairs
+     │ 2. Call createEncryptedPersona({ username, keys: keysToHex(keys) }, 
+     │ passphrase) — Argon2id encryption
+     │ 3. Store result in localStorage.setItem('ghostchat-persona', 
+     │ JSON.stringify(blob))
+     │ 4. Call props.onSuccess({ username, keys })
+     │
+     │ Add isGenerating state to show "Generating keys..." and disable submit
+     │ during Argon2id (takes 1-3 seconds).
+     │
+     │ 1.3 Wire password.jsx (Persona Unlock)
+     │
+     │ handleLogin must:
+     │ 1. Load JSON.parse(localStorage.getItem('ghostchat-persona'))
+     │ 2. Call decryptPersona(blob, passphrase)
+     │ 3. Call keysFromHex(personaData.keys) to restore Uint8Array keys
+     │ 4. Call props.onSuccess({ username, keys })
+     │ 5. On failure: show "Wrong passphrase" — do not expose error details
+     │
+     │ Verification: Manual flow test — create persona, refresh, unlock, confirm
+     │  ChatUI appears. Wrong passphrase shows error.
+     │
+     │ ---
+     │ Phase 2 — Contact Key Exchange
+     │
+     │ 2.1 Contact Card Format
+     │
+     │ {
+     │   "username": "alice",
+     │   "encryptionPublicKey": "hex...",
+     │   "signingPublicKey": "hex...",
+     │   "createdAt": 1234567890
+     │ }
+     │ No secret keys are ever included.
+     │
+     │ 2.2 Contact Manager in ChatUI.jsx
+     │
+     │ Add two sidebar buttons:
+     │ - "Export My Card" → downloads a .json file with your own public keys
+     │ - "Import Contact" → opens <input type="file"> to read and validate a
+     │ contact card
+     │
+     │ Store contacts in localStorage under ghostchat-contacts (migrates to
+     │ IndexedDB in Phase 5).
+     │
+     │ ---
+     │ Phase 3 — WebSocket Networking (src/Network/)
+     │
+     │ 3.1 relayClient.js
+     │
+     │ Client connects to Relay 1 only. On connect, sends a REGISTER message
+     │ with its public key. Relay 1 uses this to route incoming messages back to
+     │  the right WebSocket.
+     │
+     │ // On connect:
+     │ ws.send(JSON.stringify({ type: 'REGISTER', publicKey:
+     │ myEncryptionPublicKeyHex }));
+     │
+     │ Functions:
+     │ - createRelayConnection(relayURL, myPublicKeyHex) → connection object
+     │ - sendOnionPacket(connection, packet)
+     │ - onMessage(connection, callback)
+     │ - closeConnection(connection)
+     │
+     │ Reconnection: exponential backoff starting at 1s, doubling to max 30s.
+     │
+     │ 3.2 handshakeManager.js
+     │
+     │ - PING every 30s: { type: 'PING', timestamp: Date.now() }
+     │ - Expect PONG within 10s — if no PONG, flag connection dead and trigger
+     │ reconnect
+     │ - Use setInterval for pings, setTimeout for PONG timeout, clear both on
+     │ clean close
+     │
+     │ 3.3 messageQueue.js
+     │
+     │ - In-memory queue (not persisted — messages are ephemeral by design)
+     │ - Max 50 messages; drop oldest when full
+     │ - On sendOnionPacket failure → queueMessage(packet)
+     │ - On reconnect → flushQueue() drains in order
+     │
+     │ ---
+     │ Phase 4 — Relay Servers (relay/)
+     │
+     │ Development Setup: Two Local Servers
+     │
+     │ - Relay 1: localhost:8001 (receives from clients)
+     │ - Relay 2: localhost:8002 (receives from Relay 1, delivers to recipient
+     │ clients)
+     │
+     │ pip install pynacl fastapi uvicorn websockets
+     │
+     │ 4.1 relay/crypto_utils.py
+     │
+     │ Python port of unwrapOnionLayer using PyNaCl:
+     │ import nacl.public
+     │ def unwrap_relay_layer(encrypted_hex, nonce_hex, relay_sk, sender_pk):
+     │     # crypto_box_open equivalent
+     │
+     │ 4.2 relay/relay1.py — Entry Relay
+     │
+     │ - Accept WebSocket connections, maintain pubkey → ws mapping
+     │ - Unwrap one onion layer → get { nextRelay, encryptedPayload }
+     │ - Forward encryptedPayload to Relay 2 via WebSocket client
+     │ - Privacy: Do not log sender pubkey alongside next-hop destination
+     │
+     │ 4.3 relay/relay2.py — Exit Relay
+     │
+     │ - Accept connections from clients AND from Relay 1
+     │ - Unwrap its layer → get recipient pubkey
+     │ - Look up recipient's WebSocket and deliver message
+     │ - Privacy: Relay 2 does not know original sender (only knows packet came
+     │ from Relay 1)
+     │
+     │ 4.4 Relay Key Distribution
+     │
+     │ - Development: relay keypairs generated on startup, public keys printed
+     │ and hard-coded in src/config.js
+     │ - Production: relays expose GET /pubkey REST endpoint; clients fetch
+     │ before constructing onion packet
+     │
+     │ 4.5 Wire Protocol
+     │
+     │ // Client → Relay 1
+     │ { "type": "ONION_PACKET", "payload": { /* onion layers */ }, "timestamp":
+     │  1234567890 }
+     │
+     │ // Relay 2 → Recipient Client
+     │ { "type": "MESSAGE", "payload": { /* inner layer */ },
+     │ "sessionKeyPacket": { /* encrypted session key */ } }
+     │
+     │ Verification: Python test script sends a pre-constructed onion packet
+     │ through Relay 1, verifies delivery to a client WebSocket on Relay 2.
+     │ Confirm neither relay can read message content.
+     │
+     │ ---
+     │ Phase 5 — Storage and Persistence
+     │
+     │ 5.1 IndexedDB (src/Storage/db.js)
+     │
+     │ Replace localStorage with IndexedDB. Schema:
+     │ - contacts: { id, username, encryptionPublicKey, signingPublicKey, 
+     │ addedAt }
+     │ - messages: { id, contactId, encryptedContent, nonce, direction, 
+     │ timestamp, delivered }
+     │ - persona: { id: 'current', encryptedBlob }
+     │
+     │ Functions: openDatabase(), saveContact(), getContacts(), saveMessage(),
+     │ getMessages(contactId).
+     │
+     │ 5.2 File-Based Persona Export/Import (USB Redesign)
+     │
+     │ Web USB API cannot auto-detect USB insertion — original plan is 
+     │ infeasible.
+     │
+     │ Use File System Access API instead:
+     │ // Export (save to any location, including USB drive)
+     │ const fh = await window.showSaveFilePicker({
+     │   suggestedName: `ghostchat-${username}.ghost`,
+     │   types: [{ description: 'GhostChat Persona', accept: {
+     │ 'application/json': ['.ghost'] } }]
+     │ });
+     │
+     │ // Import (load from any location)
+     │ const [fh] = await window.showOpenFilePicker({ types: [...] });
+     │
+     │ User navigates to their USB drive in the OS file picker — same UX as
+     │ KeePass/VeraCrypt. More secure than auto-detection (requires explicit
+     │ user action).
+     │
+     │ Browser fallback for Firefox/Safari: <input type="file"> +
+     │ URL.createObjectURL.
+     │
+     │ Add to usbPersistence.js:
+     │ - savePersonaToFile(encryptedBlob) — wraps showSaveFilePicker
+     │ - loadPersonaFromFile() — wraps showOpenFilePicker
+     │
+     │ ---
+     │ Phase 6 — Testing and Security
+     │
+     │ 6.1 Crypto Tests (src/Crypto/tests/)
+     │
+     │ - testKeyGeneration.js — generate → hex → back, confirm equality
+     │ - testEncryption.js — encrypt → decrypt round-trip; wrong key fails
+     │ - testSigning.js — sign → verify passes; tampered message fails
+     │ - testOnionRouting.js — full 2-hop onion packet lifecycle
+     │ - testPersonaPersistence.js — persona create → encrypt → decrypt
+     │ round-trip
+     │
+     │ 6.2 Argon2id Trade-Off
+     │
+     │ Keep OPSLIMIT_MODERATE / MEMLIMIT_MODERATE (≈3 ops, 256MB). Add to
+     │ src/config.js:
+     │ export const ARGON2_OPSLIMIT = 'MODERATE'; // Change to 'SENSITIVE' for 
+     │ Live OS deployment
+     │ export const ARGON2_MEMLIMIT = 'MODERATE'; // SENSITIVE = 8 ops / 1GB — 
+     │ slow on mobile
+     │
+     │ 6.3 Security Audit Checklist
+     │
+     │ - Secret keys never reach localStorage unencrypted
+     │ - Secret keys never in React state that could be serialized
+     │ - No console.log includes key material
+     │ - All nonces generated fresh per operation (never reused)
+     │ - Relay servers do not log IP alongside routing decisions
+     │ - .ghost file cannot be decrypted without correct passphrase
+     │ - Evaluate ephemeral per-message sender keypairs for relay layers to
+     │ prevent correlation attacks
+     │
+     │ ---
+     │ Recommended Implementation Order
+     │
+     │
+     │ ┌─────┬────────────────────────┬─────────────────────────────────────────
+     │ ─┐
+     │ │  #  │          Task          │              Critical Files
+     │  │
+     │ ├─────┼────────────────────────┼─────────────────────────────────────────
+     │ ─┤
+     │ │ 1   │ npm install            │ package.json
+     │  │
+     │ │     │ libsodium-wrappers     │
+     │  │
+     │ ├─────┼────────────────────────┼─────────────────────────────────────────
+     │ ─┤
+     │ │     │ Create                 │
+     │  │
+     │ │ 2   │ src/Crypto/sodium.js   │ New file
+     │  │
+     │ │     │ singleton              │
+     │  │
+     │ ├─────┼────────────────────────┼─────────────────────────────────────────
+     │ ─┤
+     │ │     │ Fix reject bug in all  │ keyGeneration.js, encryption.js,
+     │  │
+     │ │ 3   │ 5 Crypto files         │ signing.js, onionRouting.js,
+     │  │
+     │ │     │                        │ usbPersistence.js
+     │  │
+     │ ├─────┼────────────────────────┼─────────────────────────────────────────
+     │ ─┤
+     │ │ 4   │ Fix Buffer in          │ src/Crypto/onionRouting.js
+     │  │
+     │ │     │ onionRouting.js        │
+     │  │
+     │ ├─────┼────────────────────────┼─────────────────────────────────────────
+     │ ─┤
+     │ │ 5   │ Fix extractMessageFrom │ src/Crypto/onionRouting.js
+     │  │
+     │ │     │ Onion API              │
+     │  │
+     │ ├─────┼────────────────────────┼─────────────────────────────────────────
+     │ ─┤
+     │ │ 6   │ Crypto round-trip test │ src/Crypto/tests/testPersonaPersistence.
+     │  │
+     │ │     │                        │ js
+     │  │
+     │ ├─────┼────────────────────────┼─────────────────────────────────────────
+     │ ─┤
+     │ │ 7   │ State router in        │ src/App.jsx
+     │  │
+     │ │     │ App.jsx                │
+     │  │
+     │ ├─────┼────────────────────────┼─────────────────────────────────────────
+     │ ─┤
+     │ │ 8   │ Wire Login.jsx to      │ src/Pages/Login.jsx
+     │  │
+     │ │     │ crypto                 │
+     │  │
+     │ ├─────┼────────────────────────┼─────────────────────────────────────────
+     │ ─┤
+     │ │ 9   │ Wire password.jsx to   │ src/Pages/password.jsx
+     │  │
+     │ │     │ crypto                 │
+     │  │
+     │ ├─────┼────────────────────────┼─────────────────────────────────────────
+     │ ─┤
+     │ │ 10  │ Contact card           │ src/Pages/ChatUI.jsx
+     │  │
+     │ │     │ export/import          │
+     │  │
+     │ ├─────┼────────────────────────┼─────────────────────────────────────────
+     │ ─┤
+     │ │ 11  │ relayClient.js         │ src/Network/relayClient.js
+     │  │
+     │ ├─────┼────────────────────────┼─────────────────────────────────────────
+     │ ─┤
+     │ │ 12  │ handshakeManager.js    │ src/Network/handshakeManager.js
+     │  │
+     │ ├─────┼────────────────────────┼─────────────────────────────────────────
+     │ ─┤
+     │ │ 13  │ messageQueue.js        │ src/Network/messageQueue.js
+     │  │
+     │ ├─────┼────────────────────────┼─────────────────────────────────────────
+     │ ─┤
+     │ │ 14  │ relay/crypto_utils.py  │ relay/crypto_utils.py
+     ╰──────────────────────────────────────────────────────────────────────────
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+❯ i want to use onion servers is it not possible?                               
+the pages should be linked like this                                            
+first time: (login.jsx->chatUI.jsx)                                             
+after persona is initialized: (password.jsx->chatUI.jsx)                        
+                                                                                
+plan is good, divide the project into tasks which you will execute later and    
+list them out                                                                   
+  ⎿  UserPromptSubmit hook error
+
+● Good questions. Let me address both then update the plan with a task list.
+
+  On Tor/Onion Servers:
+  Yes, it's feasible! The FastAPI relay servers can be hosted as Tor Hidden 
+  Services (.onion addresses). This adds a strong privacy layer — relay
+  operators won't see client IP addresses. The trade-off: GhostChat would need
+  to run in Tor Browser (regular Chrome can't reach .onion URLs). This actually
+  aligns perfectly with the Live OS deployment in Phase 7 — Tor Browser
+  pre-installed on the bootable USB.
+
+  The 2-hop relay architecture stays the same, just the relay URLs change from
+  ws://localhost:8001 to ws://<relay1>.onion and ws://<relay2>.onion. I'll
+  update the plan to reflect this.
+
+  On page flow: Matches the current plan — App.jsx checks for an existing
+  persona and routes accordingly.
+
+  Now updating the plan with the task list:
+
+● Updated plan
+  ⎿  /plan to preview
+  ⎿  PostToolUse:Edit hook error
+
+● Updated plan
+  ⎿  /plan to preview
+  ⎿  PostToolUse:Edit hook error
+
+● User approved Claude's plan
+  ⎿  Plan saved to: ~\.claude\plans\moonlit-waddling-lamport.md · /plan to edit
+     GhostChat — Implementation Plan
+
+     Context
+
+     GhostChat is a privacy-focused, anonymous 2-hop onion-routed messaging app.
+      The project is ~20% complete: Phase 1 (UI) and Phase 2 (Crypto) are
+     written but not integrated. Phases 3-7 (WebSocket networking, relay
+     servers, storage, testing, Live OS) are unstarted. The goal of this plan is
+      to go from "written but broken" to a working end-to-end demo, then
+     production.
+
+     ---
+     Phase 0 — Critical Blockers (Nothing Works Without These)
+
+     0.1 Install libsodium-wrappers
+
+     npm install libsodium-wrappers
+     The code imports "libsodium.js" everywhere — this package does not exist in
+      node_modules. The correct npm package is libsodium-wrappers.
+
+     0.2 Create src/Crypto/sodium.js — Shared Singleton
+
+     All 5 Crypto modules must share one initialized sodium instance:
+     import _sodium from 'libsodium-wrappers';
+     let sodium;
+     export const getSodium = async () => {
+       if (!sodium) { await _sodium.ready; sodium = _sodium; }
+       return sodium;
+     };
+     Each Crypto function calls const sodium = await getSodium(); at the top.
+
+     0.3 Fix reject Bug in All 5 Crypto Files
+
+     All Promise constructors are new Promise((resolve) => {...}) — calling
+     reject() inside them throws ReferenceError. Must be new Promise((resolve, 
+     reject) => {...}).
+     - Affected files: keyGeneration.js, encryption.js, signing.js,
+     onionRouting.js, usbPersistence.js
+
+     0.4 Fix Buffer in onionRouting.js
+
+     Buffer is Node.js only — not available in browsers. Replace:
+     // BAD
+     JSON.parse(Buffer.from(decryptedPayload).toString())
+     // GOOD
+     JSON.parse(new TextDecoder().decode(decryptedPayload))
+
+     0.5 Fix extractMessageFromOnion API Mismatch
+
+     Currently passes null as senderPublicKey to crypto_box_open, which always
+     fails. Fix: switch the recipient layer in createOnionPacket to use
+     crypto_box_seal(sessionKey, recipientPublicKey) and in
+     extractMessageFromOnion use crypto_box_seal_open(encryptedKey, 
+     recipientPublicKey, recipientSecretKey). This removes the need for the
+     sender's public key at decryption time.
+
+     Verification: Write src/Crypto/tests/testPersonaPersistence.js that does a
+     full create → encrypt → decrypt round-trip. Nothing downstream is testable
+     until this passes.
+
+     ---
+     Phase 1 — Routing and UI Wiring
+
+     1.1 State-Based Router in App.jsx
+
+     No react-router-dom needed — simple state machine:
+     const [page, setPage] = useState(() =>
+       localStorage.getItem('ghostchat-persona') ? 'unlock' : 'login'
+     );
+     const [persona, setPersona] = useState(null);
+
+     if (page === 'login')  return <Login onSuccess={(p) => { setPersona(p);
+     setPage('chat'); }} />;
+     if (page === 'unlock') return <PasswordVerification onSuccess={(p) => {
+     setPersona(p); setPage('chat'); }} />;
+     return <ChatUI persona={persona} />;
+
+     1.2 Wire Login.jsx (Persona Creation)
+
+     handleLogin must:
+     1. Call generatePersonaKeys() — Curve25519 + Ed25519 keypairs
+     2. Call createEncryptedPersona({ username, keys: keysToHex(keys) }, 
+     passphrase) — Argon2id encryption
+     3. Store result in localStorage.setItem('ghostchat-persona', 
+     JSON.stringify(blob))
+     4. Call props.onSuccess({ username, keys })
+
+     Add isGenerating state to show "Generating keys..." and disable submit
+     during Argon2id (takes 1-3 seconds).
+
+     1.3 Wire password.jsx (Persona Unlock)
+
+     handleLogin must:
+     1. Load JSON.parse(localStorage.getItem('ghostchat-persona'))
+     2. Call decryptPersona(blob, passphrase)
+     3. Call keysFromHex(personaData.keys) to restore Uint8Array keys
+     4. Call props.onSuccess({ username, keys })
+     5. On failure: show "Wrong passphrase" — do not expose error details
+
+     Verification: Manual flow test — create persona, refresh, unlock, confirm
+     ChatUI appears. Wrong passphrase shows error.
+
+     ---
+     Phase 2 — Contact Key Exchange
+
+     2.1 Contact Card Format
+
+     {
+       "username": "alice",
+       "encryptionPublicKey": "hex...",
+       "signingPublicKey": "hex...",
+       "createdAt": 1234567890
+     }
+     No secret keys are ever included.
+
+     2.2 Contact Manager in ChatUI.jsx
+
+     Add two sidebar buttons:
+     - "Export My Card" → downloads a .json file with your own public keys
+     - "Import Contact" → opens <input type="file"> to read and validate a
+     contact card
+
+     Store contacts in localStorage under ghostchat-contacts (migrates to
+     IndexedDB in Phase 5).
+
+     ---
+     Phase 3 — WebSocket Networking (src/Network/)
+
+     3.1 relayClient.js
+
+     Client connects to Relay 1 only. On connect, sends a REGISTER message with
+     its public key. Relay 1 uses this to route incoming messages back to the
+     right WebSocket.
+
+     // On connect:
+     ws.send(JSON.stringify({ type: 'REGISTER', publicKey:
+     myEncryptionPublicKeyHex }));
+
+     Functions:
+     - createRelayConnection(relayURL, myPublicKeyHex) → connection object
+     - sendOnionPacket(connection, packet)
+     - onMessage(connection, callback)
+     - closeConnection(connection)
+
+     Reconnection: exponential backoff starting at 1s, doubling to max 30s.
+
+     3.2 handshakeManager.js
+
+     - PING every 30s: { type: 'PING', timestamp: Date.now() }
+     - Expect PONG within 10s — if no PONG, flag connection dead and trigger
+     reconnect
+     - Use setInterval for pings, setTimeout for PONG timeout, clear both on
+     clean close
+
+     3.3 messageQueue.js
+
+     - In-memory queue (not persisted — messages are ephemeral by design)
+     - Max 50 messages; drop oldest when full
+     - On sendOnionPacket failure → queueMessage(packet)
+     - On reconnect → flushQueue() drains in order
+
+     ---
+     Phase 4 — Relay Servers (relay/)
+
+     Relay Infrastructure: Tor Hidden Services (.onion)
+
+     The relay servers will be hosted as Tor Hidden Services, not regular IPs.
+     This means:
+     - Relay operators cannot see client IP addresses (additional anonymity
+     layer)
+     - Client must run in Tor Browser (regular browsers cannot reach .onion
+     URLs)
+     - WebSocket to .onion addresses works natively in Tor Browser
+     - Aligns with Phase 7 (Live OS ships Tor Browser pre-installed)
+
+     For development, run two local FastAPI servers + use stem (Python Tor
+     controller) to expose them as ephemeral onion services, or just use
+     localhost ports during testing.
+
+     Production relay URLs: ws://<relay1hash>.onion and ws://<relay2hash>.onion
+
+     pip install pynacl fastapi uvicorn websockets stem
+
+     4.1 relay/crypto_utils.py
+
+     Python port of unwrapOnionLayer using PyNaCl:
+     import nacl.public
+     def unwrap_relay_layer(encrypted_hex, nonce_hex, relay_sk, sender_pk):
+         # crypto_box_open equivalent
+
+     4.2 relay/relay1.py — Entry Relay
+
+     - Accept WebSocket connections, maintain pubkey → ws mapping
+     - Unwrap one onion layer → get { nextRelay, encryptedPayload }
+     - Forward encryptedPayload to Relay 2 via WebSocket client
+     - Privacy: Do not log sender pubkey alongside next-hop destination
+
+     4.3 relay/relay2.py — Exit Relay
+
+     - Accept connections from clients AND from Relay 1
+     - Unwrap its layer → get recipient pubkey
+     - Look up recipient's WebSocket and deliver message
+     - Privacy: Relay 2 does not know original sender (only knows packet came
+     from Relay 1)
+
+     4.4 Relay Key Distribution
+
+     - Development: relay keypairs generated on startup, public keys printed and
+      hard-coded in src/config.js
+     - Production: relays expose GET /pubkey REST endpoint; clients fetch before
+      constructing onion packet
+
+     4.5 Wire Protocol
+
+     // Client → Relay 1
+     { "type": "ONION_PACKET", "payload": { /* onion layers */ }, "timestamp":
+     1234567890 }
+
+     // Relay 2 → Recipient Client
+     { "type": "MESSAGE", "payload": { /* inner layer */ }, "sessionKeyPacket":
+     { /* encrypted session key */ } }
+
+     Verification: Python test script sends a pre-constructed onion packet
+     through Relay 1, verifies delivery to a client WebSocket on Relay 2.
+     Confirm neither relay can read message content.
+
+     ---
+     Phase 5 — Storage and Persistence
+
+     5.1 IndexedDB (src/Storage/db.js)
+
+     Replace localStorage with IndexedDB. Schema:
+     - contacts: { id, username, encryptionPublicKey, signingPublicKey, addedAt 
+     }
+     - messages: { id, contactId, encryptedContent, nonce, direction, timestamp,
+      delivered }
+     - persona: { id: 'current', encryptedBlob }
+
+     Functions: openDatabase(), saveContact(), getContacts(), saveMessage(),
+     getMessages(contactId).
+
+     5.2 File-Based Persona Export/Import (USB Redesign)
+
+     Web USB API cannot auto-detect USB insertion — original plan is infeasible.
+
+     Use File System Access API instead:
+     // Export (save to any location, including USB drive)
+     const fh = await window.showSaveFilePicker({
+       suggestedName: `ghostchat-${username}.ghost`,
+       types: [{ description: 'GhostChat Persona', accept: { 'application/json':
+      ['.ghost'] } }]
+     });
+
+     // Import (load from any location)
+     const [fh] = await window.showOpenFilePicker({ types: [...] });
+
+     User navigates to their USB drive in the OS file picker — same UX as
+     KeePass/VeraCrypt. More secure than auto-detection (requires explicit user
+     action).
+
+     Browser fallback for Firefox/Safari: <input type="file"> +
+     URL.createObjectURL.
+
+     Add to usbPersistence.js:
+     - savePersonaToFile(encryptedBlob) — wraps showSaveFilePicker
+     - loadPersonaFromFile() — wraps showOpenFilePicker
+
+     ---
+     Phase 6 — Testing and Security
+
+     6.1 Crypto Tests (src/Crypto/tests/)
+
+     - testKeyGeneration.js — generate → hex → back, confirm equality
+     - testEncryption.js — encrypt → decrypt round-trip; wrong key fails
+     - testSigning.js — sign → verify passes; tampered message fails
+     - testOnionRouting.js — full 2-hop onion packet lifecycle
+     - testPersonaPersistence.js — persona create → encrypt → decrypt round-trip
+
+     6.2 Argon2id Trade-Off
+
+     Keep OPSLIMIT_MODERATE / MEMLIMIT_MODERATE (≈3 ops, 256MB). Add to
+     src/config.js:
+     export const ARGON2_OPSLIMIT = 'MODERATE'; // Change to 'SENSITIVE' for 
+     Live OS deployment
+     export const ARGON2_MEMLIMIT = 'MODERATE'; // SENSITIVE = 8 ops / 1GB — 
+     slow on mobile
+
+     6.3 Security Audit Checklist
+
+     - Secret keys never reach localStorage unencrypted
+     - Secret keys never in React state that could be serialized
+     - No console.log includes key material
+     - All nonces generated fresh per operation (never reused)
+     - Relay servers do not log IP alongside routing decisions
+     - .ghost file cannot be decrypted without correct passphrase
+     - Evaluate ephemeral per-message sender keypairs for relay layers to
+     prevent correlation attacks
+
+     ---
+     Page Navigation Flow
+
+     First-time user:     Login.jsx  ──(persona created)──► ChatUI.jsx
+     Returning user:  Password.jsx  ──(persona unlocked)──► ChatUI.jsx
+
+     App.jsx checks localStorage.getItem('ghostchat-persona') on load:
+     - If null → render <Login />
+     - If exists → render <PasswordVerification />
+     - After either succeeds → render <ChatUI persona={persona} />
+
+     ---
+     Task List (Execute in Order)
+
+     BLOCK A — Fix Broken Code (Nothing Works Until These Are Done)
+
+     Task A1 — Install libsodium-wrappers
+     - Run npm install libsodium-wrappers
+
+     Task A2 — Create src/Crypto/sodium.js singleton
+     - Shared getSodium() async function used by all Crypto modules
+
+     Task A3 — Fix reject bug in all 5 Crypto files
+     - Files: keyGeneration.js, encryption.js, signing.js, onionRouting.js,
+     usbPersistence.js
+     - Change new Promise((resolve) => to new Promise((resolve, reject) =>
+
+     Task A4 — Fix Buffer in onionRouting.js
+     - Replace Buffer.from(x).toString() with new TextDecoder().decode(x)
+
+     Task A5 — Fix extractMessageFromOnion in onionRouting.js
+     - Switch recipient layer to crypto_box_seal / crypto_box_seal_open (removes
+      need for sender pubkey at decrypt time)
+
+     Task A6 — Crypto round-trip test
+     - Create src/Crypto/tests/testPersonaPersistence.js
+     - Must pass: generatePersonaKeys → createEncryptedPersona → decryptPersona
+
+     ---
+     BLOCK B — UI Wiring
+
+     Task B1 — Redesign App.jsx with state router
+     - States: 'login' | 'unlock' | 'chat'
+     - Check localStorage on mount to pick initial state
+     - Page flow: Login → ChatUI (first time), Password → ChatUI (returning)
+
+     Task B2 — Wire Login.jsx to crypto
+     - Call generatePersonaKeys() + createEncryptedPersona() on submit
+     - Store encrypted blob in localStorage
+     - Add isGenerating loading state (Argon2id takes 1-3s)
+
+     Task B3 — Wire password.jsx to crypto
+     - Load persona from localStorage, call decryptPersona(blob, passphrase)
+     - Show "Wrong passphrase" on failure (no error details exposed)
+
+     Task B4 — Contact card export/import in ChatUI.jsx
+     - "Export My Card" → downloads JSON with your public keys only
+     - "Import Contact" → file picker reads + validates contact card
+     - Store contacts in localStorage under ghostchat-contacts
+
+     ---
+     BLOCK C — WebSocket Networking
+
+     Task C1 — Create src/Network/relayClient.js
+     - Native browser WebSocket, REGISTER on connect, exponential backoff
+     reconnect
+
+     Task C2 — Create src/Network/handshakeManager.js
+     - PING every 30s, PONG timeout 10s, trigger reconnect on dead connection
+
+     Task C3 — Create src/Network/messageQueue.js
+     - In-memory queue, max 50 messages, flush on reconnect
+
+     Task C4 — Wire ChatUI send to onion routing + relay
+     - handleSendMessage → createOnionPacket() → sendOnionPacket()
+     - Display incoming messages on receipt via onMessage() callback
+
+     ---
+     BLOCK D — Relay Servers (Python)
+
+     Task D1 — Create relay/crypto_utils.py
+     - Python port of unwrapOnionLayer using PyNaCl
+
+     Task D2 — Create relay/relay1.py (Entry Relay)
+     - Accept WS connections, REGISTER pubkey→ws map, unwrap one layer, forward
+     to Relay 2
+
+     Task D3 — Create relay/relay2.py (Exit Relay)
+     - Accept from clients + Relay 1, unwrap layer, deliver to recipient by
+     pubkey
+
+     Task D4 — Tor Hidden Service setup
+     - For dev: expose both relays via stem as ephemeral .onion addresses
+     - For prod: document how to configure torrc for persistent hidden services
+
+     ---
+     BLOCK E — Storage
+
+     Task E1 — Create src/Storage/db.js (IndexedDB)
+     - Stores: contacts, messages, persona
+     - Migrate contacts + persona from localStorage to IndexedDB
+
+     Task E2 — Add file export/import to usbPersistence.js
+     - savePersonaToFile() → showSaveFilePicker (saves .ghost file)
+     - loadPersonaFromFile() → showOpenFilePicker (loads .ghost file)
+     - Fallback: <input type="file"> for Firefox/Safari
+
+     ---
+     BLOCK F — Testing & Security
+
+     Task F1 — Crypto test suite (src/Crypto/tests/)
+     - testKeyGeneration.js, testEncryption.js, testSigning.js,
+     testOnionRouting.js
+
+     Task F2 — Security audit
+     - Verify no secret keys in localStorage unencrypted, no key material in
+     console.log
+     - Confirm nonces never reused, relays don't log sender+destination together
+
+     ---
+     Feasibility Redesigns Summary
+
+     ┌─────────────────────────┬───────────────────┬───────────────────────────┐
+     │          Issue          │   Original Plan   │            Fix            │
+     ├─────────────────────────┼───────────────────┼───────────────────────────┤
+     │                         │ Web USB API       │ File System Access API —  │
+     │ USB auto-detection      │ auto-detect       │ user picks file/directory │
+     │                         │                   │  manually                 │
+     ├─────────────────────────┼───────────────────┼───────────────────────────┤
+     │                         │                   │ import from               │
+     │ libsodium import        │ import from       │ 'libsodium-wrappers' +    │
+     │                         │ "libsodium.js"    │ shared getSodium()        │
+     │                         │                   │ singleton                 │
+     ├─────────────────────────┼───────────────────┼───────────────────────────┤
+     │                         │ "Independent      │ Two uvicorn processes on  │
+     │ Relay dev setup         │ servers"          │ localhost:8001 and        │
+     │                         │ (unspecified)     │ localhost:8002            │
+     ├─────────────────────────┼───────────────────┼───────────────────────────┤
+     │                         │ Unspecified       │ JSON contact card file    │
+     │ Contact key exchange    │ mechanism         │ export/import,            │
+     │                         │                   │ out-of-band               │
+     ├─────────────────────────┼───────────────────┼───────────────────────────┤
+     │ Buffer in browser       │ Buffer.from(...)  │ new                       │
+     │                         │                   │ TextDecoder().decode(...) │
+     ├─────────────────────────┼───────────────────┼───────────────────────────┤
+     │                         │ crypto_box_open   │ Switch to crypto_box_seal │
+     │ extractMessageFromOnion │ with null pubkey  │  / crypto_box_seal_open   │
+     │                         │                   │ for recipient layer       │
+     ├─────────────────────────┼───────────────────┼───────────────────────────┤
+     │                         │ new               │ new Promise((resolve,     │
+     │ Promise reject bug      │ Promise((resolve) │ reject) => {...}) in all  │
+     │                         │  => {...})        │ 5 Crypto files            │
+     └─────────────────────────┴───────────────────┴───────────────────────────┘
+  ⎿  PostToolUse:ExitPlanMode hook error
+
+● Perfect. Plan approved. Now let me create a structured task list that we can
+  track during implementation.
+  ⎿  PostToolUse:TaskCreate hook error
+  ⎿  PostToolUse:TaskCreate hook error
+  ⎿  PostToolUse:TaskCreate hook error
+  ⎿  PostToolUse:TaskCreate hook error  ⎿  PostToolUse:TaskCreate hook error
+  ⎿  PostToolUse:TaskCreate hook error
+  ⎿  PostToolUse:TaskCreate hook error
+  ⎿  PostToolUse:TaskCreate hook error
+  ⎿  PostToolUse:TaskCreate hook error
+  ⎿  PostToolUse:TaskCreate hook error
+  ⎿  PostToolUse:TaskCreate hook error
+  ⎿  PostToolUse:TaskCreate hook error
+  ⎿  PostToolUse:TaskCreate hook error
+  ⎿  PostToolUse:TaskCreate hook error
+  ⎿  PostToolUse:TaskCreate hook error
+  ⎿  PostToolUse:TaskCreate hook error
+  ⎿  PostToolUse:TaskCreate hook error  ⎿  PostToolUse:TaskCreate hook error
+  ⎿  PostToolUse:TaskCreate hook error
+  ⎿  PostToolUse:TaskCreate hook error
+  ⎿  PostToolUse:TaskCreate hook error
+  ⎿  PostToolUse:TaskCreate hook error
+  ⎿  PostToolUse:TaskCreate hook error
+  ⎿  PostToolUse:TaskCreate hook error
+  ⎿  PostToolUse:TaskCreate hook error
+  ⎿  PostToolUse:TaskCreate hook error
+  ⎿  PostToolUse:TaskCreate hook error
+  ⎿  PostToolUse:TaskCreate hook error
+
+● Perfect! Plan is approved and all tasks created. Here's your roadmap:
+
+  📋 GhostChat Implementation — 28 Tasks Organized into 6 Blocks
+
+  BLOCK A: Fix Critical Bugs (7 tasks)
+
+  Nothing works until these are done. Includes installing libsodium-wrappers,
+  creating the sodium singleton, fixing Promise reject bugs, fixing Buffer
+  usage, fixing extractMessageFromOnion API, and verifying with a crypto test.
+
+  BLOCK B: Wire UI to Crypto (5 tasks)
+
+  Connect frontend to the crypto layer. State router in App.jsx, wire Login and
+  PasswordVerification pages, add contact card export/import.
+
+  BLOCK C: WebSocket Networking (5 tasks)
+
+  Build the three network modules: relayClient.js, handshakeManager.js,
+  messageQueue.js. Wire ChatUI to send messages through the relay network.
+
+  BLOCK D: Relay Servers (Python) (5 tasks)
+
+  Build two FastAPI relay servers + crypto utilities. Can run as localhost ports
+   during dev or as Tor Hidden Services for production.
+
+  BLOCK E: Storage Layer (3 tasks)
+
+  IndexedDB for contacts/messages/persona. File System Access API for persona
+  export/import (.ghost files).
+
+  BLOCK F: Testing & Security (2 tasks)
+
+  Crypto test suite and full security audit.
+
+  ---
+  🚀 Page Navigation Flow
+
+  First-time:  Login.jsx  ──(create)──►  ChatUI.jsx
+  Returning:   Password.jsx ──(unlock)──► ChatUI.jsx
+
+  Key Design Decisions
+
+  - Tor Hidden Services (.onion) for relays — relay operators can't see client
+  IPs
+  - File System Access API for persona backup — user picks file location, not
+  auto-detected USB
+  - No react-router — simple state machine in App.jsx keeps dependencies minimal
+  - Contact cards — JSON files exchanged out-of-band for initial key
+  distribution
+
+  Ready to start? I'll tackle BLOCK A first (the critical fixes).
+
+● Ran 1 stop hook (ctrl+o to expand)
+  ⎿  Stop hook error: Failed with non-blocking status code: Error: Bun
+  not found. Please install Bun: https://bun.sh
+  After installation, restart your terminal.
+
+✻ Sautéed for 1m 46s

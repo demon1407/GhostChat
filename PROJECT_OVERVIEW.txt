@@ -1,0 +1,346 @@
+================================================================================
+GhostChat - Project Overview
+================================================================================
+
+WHAT IS GHOSTCHAT?
+------------------
+GhostChat is a privacy-first, anonymous peer-to-peer chat application built
+with React (Vite). It uses onion routing (inspired by Tor) to route messages
+through two relay servers so that neither relay ever knows both the sender and
+recipient. All cryptographic operations are performed client-side using
+libsodium (via libsodium-wrappers-sumo).
+
+Users have no accounts on any server. Their identity ("persona") lives entirely
+in an encrypted .ghost file they keep on their own machine. Messages are never
+stored on any server.
+
+--------------------------------------------------------------------------------
+PAGE / APP FLOW
+--------------------------------------------------------------------------------
+
+  App.jsx  (router)
+      |
+      |-- page === "unlock"  --> PasswordVerification (password.jsx)
+      |                          Load .ghost file + enter passphrase to unlock
+      |
+      |-- page === "login"   --> Login (Login.jsx)
+      |                          Create new identity: username + passphrase
+      |                          Generates keys, saves encrypted .ghost file
+      |
+      |-- page === "chat"    --> ChatUI (ChatUI.jsx)
+                                 Main chat interface once persona is loaded
+
+Startup default: the unlock page (existing user flow).
+Switching between create/load is handled by toggling the page state.
+
+--------------------------------------------------------------------------------
+FILE-BY-FILE BREAKDOWN
+--------------------------------------------------------------------------------
+
+src/main.jsx
+  Entry point. Mounts the React app into the DOM.
+
+src/App.jsx
+  Top-level router. Holds the `page` state ("unlock" | "login" | "chat") and
+  the `persona` object ({username, keys}) once unlocked. Passes persona down to
+  ChatUI and provides logout callback that clears state and returns to unlock.
+
+src/config.js
+  Central configuration:
+  - RELAY1_URL / RELAY2_URL: WebSocket URLs for the two relay servers
+    (localhost in dev, .onion addresses in production for Tor routing)
+  - HANDSHAKE_TIMEOUT_MS: How long to wait for a handshake ACK (10 seconds)
+  - ARGON2_OPSLIMIT / ARGON2_MEMLIMIT: Work factor presets for Argon2id
+    key derivation ("MODERATE" for dev, "SENSITIVE" for live deployment)
+
+---------- Pages ----------
+
+src/Pages/Login.jsx
+  "Create new persona" screen. Takes a username and passphrase.
+  On submit:
+    1. Generates a fresh X25519 encryption keypair and Ed25519 signing keypair
+    2. Converts keys to hex
+    3. Encrypts the persona blob (username + keys) with the passphrase
+    4. Opens the OS file picker to save a .ghost file
+    5. Calls onSuccess() to transition to ChatUI with the persona loaded
+  Does NOT connect to any server.
+
+src/Pages/password.jsx
+  "Load existing persona" screen.
+    1. Opens OS file picker to load a .ghost file
+    2. User enters passphrase
+    3. Decrypts the persona blob — if passphrase is wrong, decryption fails and
+       an error is shown (the authenticated encryption guarantees this)
+    4. Converts hex keys back to Uint8Array form
+    5. Calls onSuccess() with the recovered persona
+
+src/Pages/ChatUI.jsx
+  Main chat interface. Composed of a sidebar (contacts, relay status, import/
+  export) and a chat panel (messages, message input).
+
+  On mount:
+    - Fetches relay public keys via HTTP (/pubkey endpoint on each relay)
+    - Opens two WebSocket connections (one to each relay) via relayClient
+    - Creates a handshakeManager to track per-contact handshake state
+
+  Sending a message:
+    1. Builds an onion packet wrapping the plaintext
+       (layers: Relay1 seal -> Relay2 seal -> recipient session key)
+    2. Sends the packet to Relay1 via WebSocket
+
+  Receiving a message:
+    - Relay2 delivers the innermost payload via WebSocket
+    - ChatUI decrypts it with extractMessageFromOnion
+    - Appends the plaintext to the relevant contact thread
+
+  Contact management:
+    - Export: saves your own public keys as a .json "contact card"
+    - Import: loads a directory of .json contact cards (one per contact)
+    - Each contact card has: username, encryptionPublicKey, signingPublicKey
+
+  Handshake:
+    - Before chatting, users must complete a handshake (proves both are online)
+    - ⇋ button initiates; manager sends REQUEST → receives ACK → marks succeeded
+    - Chat input is disabled until handshake succeeds
+
+---------- Crypto ----------
+
+src/Crypto/sodium.js
+  Thin singleton wrapper around libsodium-wrappers-sumo. Calls sodium.ready
+  once and caches the instance. All other crypto modules import getSodium()
+  from here to ensure the WASM binary is initialised before use.
+
+src/Crypto/keyGeneration.js
+  Generates all long-term keypairs and utility functions.
+
+  generatePersonaKeys()
+    - crypto_box_keypair()  → X25519 keypair (encryption)
+    - crypto_sign_keypair() → Ed25519 keypair (signing)
+    Returns both pairs plus a creation timestamp.
+
+  deriveKeyFromPassphrase(passphrase, salt?)
+    - crypto_pwhash() → Argon2id KDF
+    Derives a 32-byte symmetric key from a passphrase + random salt.
+    Used to encrypt/decrypt the persona file.
+
+  generateNonce() / generateXChaCha20Nonce()
+    Random nonce generation for crypto_box and XChaCha20-Poly1305 respectively.
+
+  keysToHex() / keysFromHex()
+    Convert keypairs between Uint8Array (runtime) and hex string (storage).
+
+src/Crypto/encryption.js
+  Symmetric and asymmetric encryption wrappers.
+
+  encryptMessage(message, nonce, key, additionalData?)
+  decryptMessage(ciphertext, nonce, key, additionalData?)
+    - crypto_aead_xchacha20poly1305_ietf_encrypt / _decrypt
+    Used for the innermost message payload in onion packets and for persona file
+    encryption. AEAD = authenticated + encrypted; decryption fails if tampered.
+
+  encryptToPublicKey(message, recipientPublicKey, senderSecretKey)
+  decryptFromPublicKey(ciphertext, nonce, senderPublicKey, recipientSecretKey)
+    - crypto_box / crypto_box_open  (X25519 + XSalsa20-Poly1305)
+    Authenticated Diffie-Hellman box. Both parties' identities are bound into
+    the authentication tag. Available for future use / direct messaging mode.
+
+  encryptionToJSON() / encryptionFromJSON()
+    Hex-encode/decode ciphertext+nonce pairs for JSON serialisation.
+
+src/Crypto/signing.js
+  Ed25519 digital signature wrappers.
+
+  signMessage(message, signingSecretKey)
+  verifySignature(message, signature, signingPublicKey)
+    - crypto_sign_detached / crypto_sign_verify_detached
+    Detached signatures — the signature is separate from the message.
+
+  signMessageHex() / verifySignatureHex()
+    Hex-string variants for network transmission.
+
+  createSignedPacket() / verifySignedPacket()
+    Bundles a message with its signature and metadata into a JSON packet.
+    verifySignedPacket throws if verification fails.
+
+  Note: signing is implemented but not yet wired into the onion routing flow.
+  It is available for message authentication in a future phase.
+
+src/Crypto/onionRouting.js
+  Implements two-hop onion routing.
+
+  createOnionPacket(message, relayKeys, recipientPublicKey, senderPublicKey)
+    Step 1: Generate a random 32-byte session key
+    Step 2: Encrypt the plaintext with XChaCha20-Poly1305 using the session key
+    Step 3: Build an inner payload (encrypted message + nonces + pubkeys)
+    Step 4: Seal the payload for Relay2  → crypto_box_seal(payload, relay2Key)
+    Step 5: Seal that result for Relay1  → crypto_box_seal(sealed2, relay1Key)
+    Step 6: Seal the session key for recipient → crypto_box_seal(key, recipientKey)
+    Returns: { onionLayers (double-sealed blob), sessionKeyPacket }
+
+    crypto_box_seal is an anonymous SealedBox — only the holder of the private
+    key can open it, and the sender's identity is NOT included in the ciphertext.
+    This means neither relay learns who sent the message.
+
+  unwrapOnionLayer(onionPacket, relayPublicKey, relaySecretKey)
+    Used by relay servers (Python). Each relay peels one layer:
+    crypto_box_seal_open → reveals next hop or inner payload.
+
+  extractMessageFromOnion(deliveredPacket, recipientPublicKey, recipientSecretKey)
+    Called by the recipient after Relay2 delivers the inner payload:
+    1. crypto_box_seal_open → recover session key
+    2. XChaCha20-Poly1305 decrypt → recover plaintext
+
+src/Crypto/usbPersistence.js
+  Handles saving and loading the encrypted persona file (.ghost).
+
+  createEncryptedPersona(personaData, passphrase)
+    1. Argon2id derives a key from the passphrase with a random salt
+    2. XChaCha20-Poly1305 encrypts the JSON persona blob
+    3. Returns a JSON object: { version, type, salt, nonce, encryptedData, ... }
+
+  decryptPersona(personaFile, passphrase)
+    1. Argon2id re-derives the key using the stored salt
+    2. XChaCha20-Poly1305 decrypts — authentication fails for wrong passphrase
+    3. Returns the parsed persona object
+
+  savePersonaToFile(blob, username)
+    Uses window.showSaveFilePicker (File System Access API) or falls back to
+    a hidden <a download> for Firefox/Safari. Saves as .ghost (JSON inside).
+
+  loadPersonaFromFile()
+    Uses window.showOpenFilePicker or falls back to <input type="file">.
+
+src/Crypto/tests/testPersonaPersistence.js
+  Standalone test script for persona create/encrypt/decrypt round-trip.
+
+---------- Network ----------
+
+src/Network/relayClient.js
+  WebSocket client for both relay servers.
+
+  fetchRelayPublicKeys()
+    HTTP GET /pubkey on each relay to retrieve their X25519 public keys
+    (needed to build onion layers in createOnionPacket).
+
+  createSocket(url, myPublicKeyHex, onPacket, onStatusChange, label)
+    Internal factory for a single resilient WebSocket connection with
+    exponential backoff reconnection (1s base, 30s cap).
+    On connect: sends REGISTER packet with own public key hex so the relay
+    knows how to route inbound messages to this client.
+
+  createRelayConnection(myPublicKeyHex, callbacks)
+    Creates two sockets:
+    - ws1 → Relay1: send-only (REGISTER, HANDSHAKE_REQUEST, HANDSHAKE_ACK,
+                               ONION_PACKET)
+    - ws2 → Relay2: receive-only (HANDSHAKE_REQUEST, HANDSHAKE_ACK, MESSAGE)
+    Returns: { sendHandshakeRequest, sendHandshakeAck, sendOnionPacket, close }
+
+src/Network/handshakeManager.js
+  Tracks handshake state per contact (idle → pending → succeeded | failed).
+
+  createHandshakeManager(relayConnection, onStateChange)
+    Returns an object with:
+    - initiateHandshake(contactPubKeyHex): sends REQUEST, starts 10s timeout
+    - handleIncomingRequest(packet): auto-replies with ACK, marks succeeded
+    - handleIncomingAck(packet): clears timer, marks succeeded
+    - reset(publicKeyHex): resets back to idle
+
+--------------------------------------------------------------------------------
+ENCRYPTION ALGORITHMS — WHAT AND WHY
+--------------------------------------------------------------------------------
+
+1. X25519  (Elliptic Curve Diffie-Hellman on Curve25519)
+   Used in: crypto_box, crypto_box_seal
+   Why: Modern, fast, ~128-bit security level. No patent issues. libsodium's
+   default choice for public-key key exchange. Used to establish shared secrets
+   between two parties without ever transmitting the secret.
+
+2. XSalsa20-Poly1305  (inside crypto_box)
+   Used in: encryptToPublicKey / decryptFromPublicKey
+   Why: The authenticated stream cipher used by libsodium's box construction.
+   XSalsa20 extends the nonce to 192 bits, making random nonces safe. Poly1305
+   provides the authentication tag. Together they give AEAD semantics.
+
+3. XChaCha20-Poly1305 IETF  (crypto_aead_xchacha20poly1305_ietf)
+   Used in: encryptMessage / decryptMessage (persona file + message payload)
+   Why: 192-bit nonce (safe to generate randomly at scale), hardware-friendly
+   on devices without AES-NI, IETF-standardised, provides AEAD. Chosen over
+   AES-GCM for cross-platform consistency and nonce-misuse resilience.
+
+4. crypto_box_seal  (anonymous SealedBox: X25519 + XSalsa20-Poly1305)
+   Used in: onion routing relay layers + session key envelope
+   Why: Ephemeral sender keypair — the sender generates a throw-away keypair
+   per message, so the ciphertext contains NO sender identity. This is the
+   property that makes onion routing anonymous: each relay only knows its
+   own layer, not who constructed the packet.
+
+5. Ed25519  (Edwards-curve Digital Signature Algorithm)
+   Used in: signing.js (sign / verify)
+   Why: Fast, small 64-byte signatures, 128-bit security, deterministic
+   (no random nonce needed), side-channel resistant. Industry standard for
+   digital signatures in modern protocols (SSH, TLS 1.3, Signal).
+   Currently implemented; integration into the message flow is in progress.
+
+6. Argon2id  (Password-Based Key Derivation Function)
+   Used in: deriveKeyFromPassphrase → persona file encryption
+   Why: Winner of the Password Hashing Competition (2015). Combines Argon2i
+   (side-channel resistance) and Argon2d (GPU resistance). Requires both
+   memory and time, making brute-force and GPU attacks expensive. libsodium
+   exposes it as crypto_pwhash with ALG_DEFAULT = Argon2id.
+   Parameters: MODERATE in dev (fast iteration), SENSITIVE for production
+   (much higher cost per guess).
+
+Summary table:
+  Purpose                        | Algorithm
+  -------------------------------|-------------------------------------------
+  Long-term key exchange         | X25519 (crypto_box keypair)
+  Identity signatures            | Ed25519 (crypto_sign keypair)
+  Password → key derivation      | Argon2id (crypto_pwhash)
+  Persona file encryption        | XChaCha20-Poly1305 (AEAD)
+  Message payload encryption     | XChaCha20-Poly1305 (AEAD)
+  Onion relay layers             | X25519 SealedBox (anonymous sender)
+  Session key delivery           | X25519 SealedBox (anonymous sender)
+  Authenticated DH box (future)  | X25519 + XSalsa20-Poly1305 (crypto_box)
+
+--------------------------------------------------------------------------------
+MESSAGE ROUTING — END TO END
+--------------------------------------------------------------------------------
+
+  Alice                  Relay1                Relay2            Bob
+    |                      |                     |                |
+    |--REGISTER(AlicePK)-->|                     |                |
+    |                      |       --REGISTER(BobPK)------------>|
+    |                      |                     |                |
+    |  [Handshake]         |                     |                |
+    |--HANDSHAKE_REQUEST-->| (forwarded)-------->| (delivered)--->|
+    |<---HANDSHAKE_ACK-----|<-(forwarded)--------|<-(sent)--------|
+    |                      |                     |                |
+    |  [Send message]      |                     |                |
+    |  1. encrypt payload with random session key (XChaCha20)     |
+    |  2. seal payload for Relay2  (SealedBox, anonymous)         |
+    |  3. seal that for Relay1     (SealedBox, anonymous)         |
+    |  4. seal session key for Bob (SealedBox)                    |
+    |--ONION_PACKET------->|                     |                |
+    |                      | unwrap layer1        |                |
+    |                      |--forward inner------>|                |
+    |                      |                     | unwrap layer2   |
+    |                      |                     |--MESSAGE------->|
+    |                      |                     |                |
+    |                      |                     |           1. open session key with BobSK
+    |                      |                     |           2. decrypt payload with session key
+    |                      |                     |           3. display plaintext
+
+Neither relay sees the plaintext. Relay1 only knows Alice sent something.
+Relay2 only knows Bob received something. Neither knows both sides.
+
+--------------------------------------------------------------------------------
+TECHNOLOGY STACK
+--------------------------------------------------------------------------------
+  Framework:    React 18 + Vite
+  Crypto:       libsodium-wrappers-sumo (WebAssembly port of libsodium)
+  Transport:    WebSocket (native browser API)
+  File I/O:     File System Access API (showSaveFilePicker / showOpenFilePicker)
+  Styling:      Plain CSS (one file per page component)
+  Build:        Vite + ESLint
+
+================================================================================
